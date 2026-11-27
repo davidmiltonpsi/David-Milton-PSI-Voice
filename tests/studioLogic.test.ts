@@ -9,6 +9,7 @@ import {
   parseMultiSpeakerScript,
 } from '../src/shared/accentEngine';
 import {
+  ACCENT_LAB_MAX_CHARS,
   ENGINE_CHUNK_LIMITS,
   chunkLongText,
   summarizeChunks,
@@ -121,6 +122,28 @@ test('Intelligent long-text chunking supports 10,000+ chars, respects byte/char 
       .trim()
       .split(/\s+/);
     assert.deepEqual(reconstructedWords, originalWords);
+  }
+});
+
+test('Accent Lab supports up to 10,000 characters and safely partitions max-length input for stitching', () => {
+  assert.equal(ACCENT_LAB_MAX_CHARS, 10000);
+  const unitSentence =
+    'A prosódia regional brasileira exige naturalidade, clareza vocálica e fidelidade absoluta ao texto original. ';
+  const maxLabText = unitSentence
+    .repeat(Math.ceil(ACCENT_LAB_MAX_CHARS / unitSentence.length))
+    .slice(0, ACCENT_LAB_MAX_CHARS)
+    .trim();
+  assert.ok(maxLabText.length <= ACCENT_LAB_MAX_CHARS);
+  assert.ok(maxLabText.length >= 9900);
+
+  for (const engine of ['gemini', 'google-cloud'] as const) {
+    const chunks = chunkLongText(maxLabText, engine);
+    const limits = ENGINE_CHUNK_LIMITS[engine];
+    assert.ok(chunks.length >= 3, `Expected multi-chunk partitioning for ${engine}`);
+    for (const chunk of chunks) {
+      assert.ok(chunk.charCount <= limits.maxChars);
+      assert.ok(chunk.byteCount <= limits.maxBytes);
+    }
   }
 });
 

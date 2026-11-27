@@ -25,6 +25,8 @@ export const ENGINE_CHUNK_LIMITS: Record<TtsEngineId, EngineChunkLimits> = {
   },
 };
 
+export const ACCENT_LAB_MAX_CHARS = 10000;
+
 export function utf8ByteLength(input: string): number {
   return new TextEncoder().encode(input).length;
 }

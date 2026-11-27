@@ -5,6 +5,7 @@ import {
   GEMINI_TTS_MODELS,
   REGIONAL_ACCENT_PROFILES,
 } from '../shared/accentEngine';
+import { ACCENT_LAB_MAX_CHARS, chunkLongText } from '../shared/textChunker';
 import type {
   AccentLabComparison,
   GeminiTtsModelId,
@@ -65,6 +66,11 @@ export const AccentLabWorkspace: React.FC<AccentLabWorkspaceProps> = ({
   const filteredVoices = useMemo(
     () => GEMINI_OFFICIAL_VOICES.filter((v) => v.gender === gender),
     [gender]
+  );
+
+  const estimatedLabChunks = useMemo(
+    () => (sentence.trim() ? chunkLongText(sentence, 'gemini').length : 0),
+    [sentence]
   );
 
   const handleGenderChange = (nextGender: VoiceGender) => {
@@ -141,7 +147,7 @@ export const AccentLabWorkspace: React.FC<AccentLabWorkspaceProps> = ({
               htmlFor="lab-test-sentence"
               className="text-sm font-semibold text-slate-900 dark:text-slate-100"
             >
-              1. Frase Única de Teste (pt-BR)
+              1. Texto ou Frase de Teste (pt-BR)
             </label>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               {LAB_SENTENCE_PRESETS.map((preset) => (
@@ -159,15 +165,24 @@ export const AccentLabWorkspace: React.FC<AccentLabWorkspaceProps> = ({
 
           <textarea
             id="lab-test-sentence"
-            rows={3}
+            rows={4}
             value={sentence}
             onChange={(e) => setSentence(e.target.value)}
-            maxLength={1500}
-            placeholder="Digite uma frase em português brasileiro para testar a naturalidade e pronúncia entre regiões..."
+            maxLength={ACCENT_LAB_MAX_CHARS}
+            placeholder="Digite uma frase ou trecho (até 10.000 caracteres) em português brasileiro para comparar naturalidade e pronúncia entre regiões..."
             className="w-full px-4 py-3 text-[15px] leading-relaxed bg-white dark:bg-[#0D131B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
-          <div className="mt-1 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
-            {sentence.length} / 1.500 caracteres
+          <div className="mt-1 flex flex-wrap items-center justify-end gap-2 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+            <span>
+              {sentence.length.toLocaleString('pt-BR')} /{' '}
+              {ACCENT_LAB_MAX_CHARS.toLocaleString('pt-BR')} caracteres
+            </span>
+            {estimatedLabChunks > 1 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{estimatedLabChunks} blocos automáticos</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -346,12 +361,12 @@ export const AccentLabWorkspace: React.FC<AccentLabWorkspaceProps> = ({
       {activeComparison ? (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
                 Comparação Lado a Lado
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                Frase testada: &ldquo;{activeComparison.sentence}&rdquo;
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-3">
+                Texto testado: &ldquo;{activeComparison.sentence}&rdquo;
               </p>
             </div>
             <div className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">

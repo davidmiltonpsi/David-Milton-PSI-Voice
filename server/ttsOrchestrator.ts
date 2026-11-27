@@ -4,7 +4,7 @@ import {
   getAccentProfile,
   getGeminiVoice,
 } from '../src/shared/accentEngine';
-import { chunkLongText, summarizeChunks } from '../src/shared/textChunker';
+import { ACCENT_LAB_MAX_CHARS, chunkLongText, summarizeChunks } from '../src/shared/textChunker';
 import type {
   AccentLabComparison,
   AccentLabSample,
@@ -311,10 +311,12 @@ export async function runAccentLabComparison(params: {
 }): Promise<AccentLabComparison> {
   const sentence = params.sentence.trim();
   if (!sentence) {
-    throw new Error('Informe uma frase de teste para o Laboratório de Sotaques.');
+    throw new Error('Informe um texto ou frase de teste para o Laboratório de Sotaques.');
   }
-  if (sentence.length > 1500) {
-    throw new Error('A frase de teste no Laboratório deve ter no máximo 1.500 caracteres.');
+  if (sentence.length > ACCENT_LAB_MAX_CHARS) {
+    throw new Error(
+      `O texto de teste no Laboratório deve ter no máximo ${ACCENT_LAB_MAX_CHARS.toLocaleString('pt-BR')} caracteres.`
+    );
   }
 
   const uniqueAccents = Array.from(new Set(params.accentIds)).slice(0, 4);
@@ -334,33 +336,64 @@ export async function runAccentLabComparison(params: {
       accentId,
     };
 
-    const result = await synthesizeSingleBlock({
-      text: sentence,
-      speakerMode: 'single',
-      engine: params.engine,
-      model: params.model,
-      voiceId: params.voiceId,
-      direction: mergedDirection,
-    });
+    const chunks = chunkLongText(sentence, params.engine, undefined, mergedDirection.speakingRate);
+    if (chunks.length === 0) {
+      throw new Error('Nenhum bloco válido encontrado no texto de teste.');
+    }
 
-    actualModel = result.model;
+    const wavBuffers: Buffer[] = [];
+    let firstResult: SynthesisAdapterResult | null = null;
+    let lastResult: SynthesisAdapterResult | null = null;
+
+    for (const chunk of chunks) {
+      const res = await synthesizeSingleBlock({
+        text: chunk.text,
+        speakerMode: 'single',
+        engine: params.engine,
+        model: params.model,
+        voiceId: params.voiceId,
+        direction: mergedDirection,
+      });
+      if (!firstResult) firstResult = res;
+      lastResult = res;
+      wavBuffers.push(res.wavBuffer);
+    }
+
+    const metaResult = lastResult!;
+    actualModel = metaResult.model;
+
+    let finalBuffer: Buffer;
+    let finalDurationSec: number;
+    let finalSampleRateHz: number;
+
+    if (wavBuffers.length === 1) {
+      finalBuffer = wavBuffers[0];
+      finalDurationSec = metaResult.durationSec;
+      finalSampleRateHz = metaResult.sampleRateHz;
+    } else {
+      const stitched = await stitchWavBuffers(wavBuffers, mergedDirection.silenceGapMs);
+      finalBuffer = stitched.buffer;
+      finalDurationSec = stitched.durationSec;
+      finalSampleRateHz = stitched.sampleRate;
+    }
+
     const fileId = generateRecordId(`lab_${accentId.replace(/[^a-z0-9]/gi, '')}`);
-    await saveAudioFile(fileId, 'wav', result.wavBuffer);
+    await saveAudioFile(fileId, 'wav', finalBuffer);
 
     samples.push({
       accentId,
       accentName: profile.name,
       region: profile.region,
       engine: params.engine,
-      model: result.model,
-      voiceId: result.voiceId,
-      voiceName: result.voiceName,
+      model: metaResult.model,
+      voiceId: metaResult.voiceId,
+      voiceName: metaResult.voiceName,
       voiceGender: voiceMeta.voiceGender,
       fileId,
-      durationSec: result.durationSec,
-      sampleRateHz: result.sampleRateHz,
-      wavBytes: result.wavBuffer.length,
-      synthesisInstruction: result.synthesisInstruction,
+      durationSec: finalDurationSec,
+      sampleRateHz: finalSampleRateHz,
+      wavBytes: finalBuffer.length,
+      synthesisInstruction: firstResult!.synthesisInstruction,
       generatedAt: new Date().toISOString(),
     });
   }
