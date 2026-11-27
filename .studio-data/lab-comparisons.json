@@ -1,0 +1,46 @@
+[
+  {
+    "id": "lab_mwz8rekq_6b610ef75c",
+    "createdAt": "2026-11-27T17:14:36.555Z",
+    "sentence": "Hoje cedo o sol abriu depois da chuva, deixando as ruas tranquilas e o cheiro de café fresco espalhado pela vizinhança.",
+    "gender": "FEMALE",
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voiceId": "Kore",
+    "voiceName": "Kore",
+    "samples": [
+      {
+        "accentId": "carioca",
+        "accentName": "Carioca",
+        "region": "Rio de Janeiro",
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Kore",
+        "voiceName": "Kore",
+        "voiceGender": "FEMALE",
+        "fileId": "lab_carioca_mwz8rc67_d3b95dbcd4",
+        "durationSec": 7.55,
+        "sampleRateHz": 24000,
+        "wavBytes": 370108,
+        "synthesisInstruction": "Language: Brazilian Portuguese (pt-BR) exclusively. Voice pairing: Kore (female) performing with Carioca (Rio de Janeiro) regional accent. Speak in authentic Brazilian Portuguese (pt-BR) with a natural, contemporary Carioca (Rio de Janeiro) accent: gentle palatalization of syllable-final S, soft velar/glottal R, subtle melodic urban Rio cadence. Emotion & tone: composed, clear, trustworthy studio delivery. Rhythm & pacing: natural everyday Brazilian Portuguese speaking tempo. Pauses & emphasis: well-timed sentence pauses and natural emphasis on key ideas. Keep the Carioca accent grounded and realistic like an educated Rio de Janeiro broadcaster. Never exaggerate the sh-sound or invent Carioca slang not present in the script. Strict fidelity rule: Read ONLY the exact Brazilian Portuguese words provided in the text. Do NOT add regional slang, extra greetings, filler words, or paraphrase.",
+        "generatedAt": "2026-11-27T17:14:33.441Z"
+      },
+      {
+        "accentId": "gaucho",
+        "accentName": "Gaúcho",
+        "region": "Rio Grande do Sul",
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Kore",
+        "voiceName": "Kore",
+        "voiceGender": "FEMALE",
+        "fileId": "lab_gaucho_mwz8rekq_06b8cb2844",
+        "durationSec": 7.29,
+        "sampleRateHz": 24000,
+        "wavBytes": 357628,
+        "synthesisInstruction": "Language: Brazilian Portuguese (pt-BR) exclusively. Voice pairing: Kore (female) performing with Gaúcho (Rio Grande do Sul) regional accent. Speak in authentic Brazilian Portuguese (pt-BR) with a natural Gaúcho (Rio Grande do Sul) accent: clearer final E and O vowels, subtle dental articulation on T/D, crisp alveolar S, grounded southern Brazilian intonation. Emotion & tone: composed, clear, trustworthy studio delivery. Rhythm & pacing: natural everyday Brazilian Portuguese speaking tempo. Pauses & emphasis: well-timed sentence pauses and natural emphasis on key ideas. Maintain natural, dignified southern Brazilian speech without theatrical cowboy tropes. Strictly never add \"bah\", \"tchê\", or \"tri\" if not in the original script. Strict fidelity rule: Read ONLY the exact Brazilian Portuguese words provided in the text. Do NOT add regional slang, extra greetings, filler words, or paraphrase.",
+        "generatedAt": "2026-11-27T17:14:36.554Z"
+      }
+    ]
+  }
+]

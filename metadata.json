@@ -1,0 +1,8 @@
+{
+  "name": "Brasil Voice Studio",
+  "description": "Estúdio profissional de síntese de voz em português brasileiro (pt-BR) com Gemini TTS, Google Cloud Text-to-Speech, motor de sotaques regionais, laboratório comparativo, processamento de textos longos e controle de qualidade humano.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

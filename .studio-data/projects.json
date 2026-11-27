@@ -1,0 +1,65 @@
+[
+  {
+    "id": "proj_mwz8phj8_b407993dcb",
+    "title": "Narração Regional pt-BR",
+    "createdAt": "2026-11-27T17:13:07.076Z",
+    "updatedAt": "2026-11-27T17:13:07.503Z",
+    "scriptText": "Boa noite. A partir desta semana, o Brasil Voice Studio reúne síntese neural em português brasileiro, controle fino de prosódia regional e exportação profissional em WAV PCM e MP3.",
+    "speakerMode": "single",
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voiceId": "Kore",
+    "voiceName": "Kore",
+    "voiceGender": "FEMALE",
+    "direction": {
+      "accentId": "mineiro",
+      "emotionId": "neutro-profissional",
+      "pacingId": "natural",
+      "pauseStyleId": "narrativo",
+      "actingNotes": "",
+      "emphasisInstructions": "",
+      "speakingRate": 1,
+      "silenceGapMs": 220
+    },
+    "chunks": [
+      {
+        "index": 0,
+        "order": 1,
+        "text": "Boa noite. A partir desta semana, o Brasil Voice Studio reúne síntese neural em português brasileiro, controle fino de prosódia regional e exportação profissional em WAV PCM e MP3.",
+        "charCount": 180,
+        "byteCount": 186,
+        "fileId": "chk1_mwz8phj6_5cfb30ac5a",
+        "durationSec": 13.85,
+        "sampleRateHz": 24000,
+        "wavBytes": 672508,
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Kore",
+        "voiceName": "Kore",
+        "accentId": "mineiro",
+        "generatedAt": "2026-11-27T17:13:07.075Z",
+        "synthesisInstruction": "Language: Brazilian Portuguese (pt-BR) exclusively. Voice pairing: Kore (female) performing with Mineiro (Minas Gerais) regional accent. Speak in authentic Brazilian Portuguese (pt-BR) with a natural Mineiro (Minas Gerais) accent: warm melodic cadence, gentle vowel reduction at phrase endings, soft alveolar S, calm welcoming Minas intonation. Emotion & tone: composed, clear, trustworthy studio delivery. Rhythm & pacing: natural everyday Brazilian Portuguese speaking tempo. Pauses & emphasis: well-timed sentence pauses and natural emphasis on key ideas. Deliver an authentic educated Mineiro speech melody without comedic caricature. Strictly never insert expressions like \"uai\", \"trem\", or \"sô\" unless explicitly written in the text. Strict fidelity rule: Read ONLY the exact Brazilian Portuguese words provided in the text. Do NOT add regional slang, extra greetings, filler words, or paraphrase."
+      }
+    ],
+    "mergedFileId": "master_mwz8phj7_3909a6784d",
+    "mergedDurationSec": 13.85,
+    "mergedWavBytes": 672508,
+    "sampleRateHz": 24000,
+    "evaluation": {
+      "status": "human_evaluated",
+      "reviewerName": "David Milton",
+      "evaluatedAt": "2026-11-27T17:13:07.502Z",
+      "metrics": {
+        "naturalness": 4,
+        "clarity": 4,
+        "fidelityToText": 5,
+        "regionalAccuracy": 4,
+        "fluency": 4,
+        "interpretation": 4
+      },
+      "averageScore": 4.17,
+      "notes": "Cadência mineira natural, excelente clareza e sem gírias indevidas.",
+      "approvedForProduction": true
+    }
+  }
+]
